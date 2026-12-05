@@ -118,14 +118,14 @@
 <body>
 
     <div class="announcement-bar">
-        <span>⚡ Flash Sale - 550+ Products Available! Use Code: LOPIS50</span>
+        <span>⚡ Flash Sale - Amazing Products Available! Use Code: LOPIS50</span>
         <span>Customer Support | Order Tracking</span>
     </div>
 
     <div class="navbar">
         <a href="#" class="logo">lopis<span>.com</span></a>
         <div class="search-container">
-            <input type="text" id="searchInput" class="search-input" placeholder="Search 550+ products on Lopis..." onkeyup="searchProducts()">
+            <input type="text" id="searchInput" class="search-input" placeholder="Search products on Lopis..." onkeyup="searchProducts()">
             <button class="search-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
         </div>
         <div class="nav-tools">
@@ -146,9 +146,9 @@
     </div>
 
     <div class="container">
-        <div class="section-title">All Available Products (550+ Items)</div>
+        <div class="section-title">Trending & Featured Products</div>
         <div class="products-grid" id="productGrid">
-            <!-- Products will be auto-generated here -->
+            <!-- Products will be loaded here -->
         </div>
     </div>
 
@@ -185,51 +185,42 @@
 
     <div class="toast" id="toast"><i class="fa-solid fa-circle-check" style="color:#10b981;"></i> <span id="toastMsg">Action successful!</span></div>
 
-    <!-- JavaScript Auto-Generator Logic -->
+    <!-- JavaScript Unique Products Logic -->
     <script>
         let cart = [];
-        let allProducts = [];
 
-        // Base product templates to generate 550+ items
-        const templates = [
-            { cat: 'electronics', title: 'Apple MacBook Air M2 Chip', price: 125000, img: 'https://m.media-amazon.com/images/I/71TPda7cwUL._AC_SX679_.jpg' },
-            { cat: 'fashion', title: 'Mens Casual Cotton Stylish Shirt', price: 850, img: 'https://m.media-amazon.com/images/I/61ZJQp5X0xL._AC_UY879_.jpg' },
-            { cat: 'gadgets', title: 'Apple Watch Series 9 GPS Smartwatch', price: 48000, img: 'https://m.media-amazon.com/images/I/71GLMJ7TQiL._AC_SX679_.jpg' },
-            { cat: 'gaming', title: 'PlayStation 5 Slim Console (Disc Edition)', price: 65000, img: 'https://m.media-amazon.com/images/I/619BkvKW35L._AC_SX679_.jpg' },
-            { cat: 'electronics', title: 'Apple iPhone 15 Pro Max', price: 150000, img: 'https://m.media-amazon.com/images/I/61bK6PMOC3L._AC_SX679_.jpg' },
-            { cat: 'fashion', title: 'Unisex Trendy Summer T-Shirt', price: 450, img: 'https://m.media-amazon.com/images/I/61ZJQp5X0xL._AC_UY879_.jpg' }
+        // Different Real Products List
+        const products = [
+            { id: 1, category: 'electronics', title: 'Apple MacBook Air M2 Chip (8GB/256GB)', price: 125000, rating: '★★★★★ (124)', img: 'https://m.media-amazon.com/images/I/71TPda7cwUL._AC_SX679_.jpg' },
+            { id: 2, category: 'fashion', title: "Men's Casual Cotton Stylish Shirt", price: 850, rating: '★★★★☆ (45)', img: 'https://m.media-amazon.com/images/I/61ZJQp5X0xL._AC_UY879_.jpg' },
+            { id: 3, category: 'gadgets', title: 'Apple Watch Series 9 GPS Smartwatch', price: 48000, rating: '★★★★★ (89)', img: 'https://m.media-amazon.com/images/I/71GLMJ7TQiL._AC_SX679_.jpg' },
+            { id: 4, category: 'gaming', title: 'PlayStation 5 Slim Console (Disc Edition)', price: 65000, rating: '★★★★★ (320)', img: 'https://m.media-amazon.com/images/I/619BkvKW35L._AC_SX679_.jpg' },
+            { id: 5, category: 'electronics', title: 'Apple iPhone 15 Pro Max (256GB)', price: 150000, rating: '★★★★★ (510)', img: 'https://m.media-amazon.com/images/I/61bK6PMOC3L._AC_SX679_.jpg' },
+            { id: 6, category: 'fashion', title: 'Unisex Trendy Summer Cotton T-Shirt', price: 450, rating: '★★★★☆ (78)', img: 'https://m.media-amazon.com/images/I/61ZJQp5X0xL._AC_UY879_.jpg' },
+            { id: 7, category: 'gadgets', title: 'Sony WH-1000XM5 Wireless Headphones', price: 38000, rating: '★★★★★ (210)', img: 'https://m.media-amazon.com/images/I/61SUj2aKoEL._AC_SX679_.jpg' },
+            { id: 8, category: 'electronics', title: 'Dell Inspiron 15 Core i5 12th Gen Laptop', price: 72000, rating: '★★★★☆ (95)', img: 'https://m.media-amazon.com/images/I/71TPda7cwUL._AC_SX679_.jpg' },
+            { id: 9, category: 'fashion', title: 'Stylish Formal Leather Shoes for Men', price: 2200, rating: '★★★★★ (140)', img: 'https://m.media-amazon.com/images/I/61ZJQp5X0xL._AC_UY879_.jpg' },
+            { id: 10, category: 'gaming', title: 'Wireless RGB Gaming Controller for PC/PS5', price: 2800, rating: '★★★★☆ (310)', img: 'https://m.media-amazon.com/images/I/619BkvKW35L._AC_SX679_.jpg' },
+            { id: 11, category: 'gadgets', title: 'Anker 20,000mAh Fast Power Bank', price: 3500, rating: '★★★★★ (430)', img: 'https://m.media-amazon.com/images/I/71GLMJ7TQiL._AC_SX679_.jpg' },
+            { id: 12, category: 'fashion', title: 'Classic Analog Waterproof Wrist Watch', price: 1500, rating: '★★★★☆ (65)', img: 'https://m.media-amazon.com/images/I/61ZJQp5X0xL._AC_UY879_.jpg' }
         ];
 
-        // Generate 550 products automatically
-        for (let i = 1; i <= 550; i++) {
-            let template = templates[(i - 1) % templates.length];
-            allProducts.push({
-                id: i,
-                category: template.cat,
-                title: `${template.title} - Model ${i}`,
-                price: template.price + (i * 10),
-                img: template.img
-            });
-        }
-
-        // Render products on screen
-        function renderProducts(products) {
+        function renderProducts(items) {
             const grid = document.getElementById('productGrid');
-            grid.innerHTML = products.map(p => `
+            grid.innerHTML = items.map(p => `
                 <div class="product-card" data-category="${p.category}">
                     <div class="img-box"><img src="${p.img}" class="product-img"></div>
                     <div>
                         <div class="product-title">${p.title}</div>
                         <div class="price">৳ ${p.price.toLocaleString()}</div>
-                        <div class="rating">★★★★★ (${(p.id * 7) % 500 + 10})</div>
+                        <div class="rating">${p.rating}</div>
                     </div>
                     <button class="add-cart-btn" onclick="addToCart('${p.title}', ${p.price}, '${p.img}')"><i class="fa-solid fa-cart-plus"></i> ADD TO CART</button>
                 </div>
             `).join('');
         }
 
-        // Initialize display
-        renderProducts(allProducts);
+        renderProducts(products);
 
         function addToCart(title, price, img) {
             cart.push({ title, price, img });
@@ -278,9 +269,9 @@
             btn.classList.add('active');
 
             if (category === 'all') {
-                renderProducts(allProducts);
+                renderProducts(products);
             } else {
-                let filtered = allProducts.filter(p => p.category === category);
+                let filtered = products.filter(p => p.category === category);
                 renderProducts(filtered);
             }
         }
@@ -329,7 +320,7 @@
 
         function searchProducts() {
             let input = document.getElementById('searchInput').value.toLowerCase();
-            let filtered = allProducts.filter(p => p.title.toLowerCase().includes(input));
+            let filtered = products.filter(p => p.title.toLowerCase().includes(input));
             renderProducts(filtered);
         }
     </script>
