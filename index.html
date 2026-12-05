@@ -185,24 +185,24 @@
 
     <div class="toast" id="toast"><i class="fa-solid fa-circle-check" style="color:#10b981;"></i> <span id="toastMsg">Action successful!</span></div>
 
-    <!-- JavaScript Unique Products Logic -->
+    <!-- JavaScript Fixed Products Logic -->
     <script>
         let cart = [];
 
-        // Different Real Products List
+        // Real Products with Working Images and Correct BD Market Prices
         const products = [
             { id: 1, category: 'electronics', title: 'Apple MacBook Air M2 Chip (8GB/256GB)', price: 125000, rating: '★★★★★ (124)', img: 'https://m.media-amazon.com/images/I/71TPda7cwUL._AC_SX679_.jpg' },
-            { id: 2, category: 'fashion', title: "Men's Casual Cotton Stylish Shirt", price: 850, rating: '★★★★☆ (45)', img: 'https://m.media-amazon.com/images/I/61ZJQp5X0xL._AC_UY879_.jpg' },
+            { id: 2, category: 'fashion', title: "Men's Casual Cotton Stylish Shirt", price: 850, rating: '★★★★☆ (45)', img: 'https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=500&q=80' },
             { id: 3, category: 'gadgets', title: 'Apple Watch Series 9 GPS Smartwatch', price: 48000, rating: '★★★★★ (89)', img: 'https://m.media-amazon.com/images/I/71GLMJ7TQiL._AC_SX679_.jpg' },
             { id: 4, category: 'gaming', title: 'PlayStation 5 Slim Console (Disc Edition)', price: 65000, rating: '★★★★★ (320)', img: 'https://m.media-amazon.com/images/I/619BkvKW35L._AC_SX679_.jpg' },
             { id: 5, category: 'electronics', title: 'Apple iPhone 15 Pro Max (256GB)', price: 150000, rating: '★★★★★ (510)', img: 'https://m.media-amazon.com/images/I/61bK6PMOC3L._AC_SX679_.jpg' },
-            { id: 6, category: 'fashion', title: 'Unisex Trendy Summer Cotton T-Shirt', price: 450, rating: '★★★★☆ (78)', img: 'https://m.media-amazon.com/images/I/61ZJQp5X0xL._AC_UY879_.jpg' },
+            { id: 6, category: 'fashion', title: 'Unisex Trendy Summer Cotton T-Shirt', price: 450, rating: '★★★★☆ (78)', img: 'https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&w=500&q=80' },
             { id: 7, category: 'gadgets', title: 'Sony WH-1000XM5 Wireless Headphones', price: 38000, rating: '★★★★★ (210)', img: 'https://m.media-amazon.com/images/I/61SUj2aKoEL._AC_SX679_.jpg' },
             { id: 8, category: 'electronics', title: 'Dell Inspiron 15 Core i5 12th Gen Laptop', price: 72000, rating: '★★★★☆ (95)', img: 'https://m.media-amazon.com/images/I/71TPda7cwUL._AC_SX679_.jpg' },
-            { id: 9, category: 'fashion', title: 'Stylish Formal Leather Shoes for Men', price: 2200, rating: '★★★★★ (140)', img: 'https://m.media-amazon.com/images/I/61ZJQp5X0xL._AC_UY879_.jpg' },
+            { id: 9, category: 'fashion', title: 'Stylish Formal Leather Shoes for Men', price: 2200, rating: '★★★★★ (140)', img: 'https://images.unsplash.com/photo-1533867617858-e7d97e0afd8b?auto=format&fit=crop&w=500&q=80' },
             { id: 10, category: 'gaming', title: 'Wireless RGB Gaming Controller for PC/PS5', price: 2800, rating: '★★★★☆ (310)', img: 'https://m.media-amazon.com/images/I/619BkvKW35L._AC_SX679_.jpg' },
             { id: 11, category: 'gadgets', title: 'Anker 20,000mAh Fast Power Bank', price: 3500, rating: '★★★★★ (430)', img: 'https://m.media-amazon.com/images/I/71GLMJ7TQiL._AC_SX679_.jpg' },
-            { id: 12, category: 'fashion', title: 'Classic Analog Waterproof Wrist Watch', price: 1500, rating: '★★★★☆ (65)', img: 'https://m.media-amazon.com/images/I/61ZJQp5X0xL._AC_UY879_.jpg' }
+            { id: 12, category: 'fashion', title: 'Classic Analog Waterproof Wrist Watch', price: 1500, rating: '★★★★☆ (65)', img: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=500&q=80' }
         ];
 
         function renderProducts(items) {
